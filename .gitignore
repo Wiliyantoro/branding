@@ -49,3 +49,7 @@ cookie.txt
 /.credential/
 /.credential/PAT.txt
 /.credential/*.txt
+
+# Local backups (may contain secrets)
+.env.bak*
+*.bak
