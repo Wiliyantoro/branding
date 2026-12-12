@@ -23,7 +23,7 @@ class SitemapController extends Controller
                     'lastmod' => $post->updated_at?->toAtomString(),
                     'priority' => '0.6',
                     'image' => $post->featured_image
-                        ? 'https://info.kgwilly.my.id/storage/' . $post->featured_image
+                        ? asset('storage/' . $post->featured_image)
                         : null,
                 ];
             }
