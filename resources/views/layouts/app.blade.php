@@ -38,9 +38,8 @@
     <meta name="twitter:title" content="@yield('title', $siteName.' - '.$siteTagline)">
     <meta name="twitter:description" content="@yield('description', $siteDescription)">
 
-    {{-- Font Awesome: icon font only, no build step needed. --}}
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    {{-- Font Awesome subset: hanya ikon terpakai, self-hosted (perf). --}}
+    <link rel="stylesheet" href="/css/fa-subset.css">
 
     @php
         // JSON-LD structured data — injects Organization markup sitewide
