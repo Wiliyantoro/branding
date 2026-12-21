@@ -26,7 +26,7 @@
     @php
         $ogImageUrl = $ogImage
             ? asset('storage/' . $ogImage)
-            : asset('favicon.ico');
+            : asset('og-image.jpg');
     @endphp
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -37,6 +37,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', $siteName.' - '.$siteTagline)">
     <meta name="twitter:description" content="@yield('description', $siteDescription)">
+    <meta name="twitter:image" content="{{ $ogImageUrl }}">
 
     {{-- Font Awesome subset: hanya ikon terpakai, self-hosted (perf). --}}
     <link rel="stylesheet" href="/css/fa-subset.css">
@@ -52,12 +53,12 @@
         '@type' => 'Organization',
         'name' => $siteName,
         'url' => config('app.url') ? rtrim(config('app.url'), '/') : request()->getSchemeAndHttpHost(),
-        'sameAs' => array_filter([
+        ...(($sameAsLinks = array_filter([
             $socials['github'] ?? null,
             $socials['linkedin'] ?? null,
             $socials['twitter'] ?? null,
             $socials['instagram'] ?? null,
-        ], fn ($url) => filter_var($url, FILTER_VALIDATE_URL)),
+        ], fn ($url) => filter_var($url, FILTER_VALIDATE_URL))) ? ['sameAs' => $sameAsLinks] : []),
         'logo' => $faviconSetting ? asset('storage/' . $faviconSetting) : asset('favicon.ico'),
         'contactPoint' => $siteEmail ? [
             [
