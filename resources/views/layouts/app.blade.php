@@ -49,7 +49,7 @@
 
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@@context' => 'https://schema.org',
         '@type' => 'Organization',
         'name' => $siteName,
         'url' => config('app.url') ? rtrim(config('app.url'), '/') : request()->getSchemeAndHttpHost(),
